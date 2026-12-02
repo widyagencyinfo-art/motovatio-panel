@@ -1,1 +1,16 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Panel Motovatio</title><script>location.replace("https://motovatio.widyagency-info.workers.dev"+location.pathname+location.search+location.hash)</script></head><body><a href="https://motovatio.widyagency-info.workers.dev">Abrir el panel</a></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Panel Motovatio</title>
+<style>body{margin:0;font:16px system-ui,-apple-system,sans-serif;background:#f6f7f9;color:#333;display:grid;place-items:center;min-height:100vh}p{opacity:.7}</style>
+<script>
+// 2-dic-2026: si Cloudflare está bloqueado (fútbol/LaLiga), entrar por la puerta de emergencia en Deno.
+(function () {
+  var CF = "https://motovatio.widyagency-info.workers.dev";
+  var PUERTA = "https://motovatio-puerta.netlify.app";
+  var resto = location.pathname + location.search + location.hash;
+  var hecho = false;
+  function ir(base) { if (hecho) return; hecho = true; location.replace(base + resto); }
+  var t = setTimeout(function () { ir(PUERTA); }, 3500);
+  fetch(CF + "/icono.png?p=" + Date.now(), { mode: "no-cors", cache: "no-store" })
+    .then(function () { clearTimeout(t); ir(CF); })
+    .catch(function () { clearTimeout(t); ir(PUERTA); });
+})();
+</script></head><body><p>Abriendo el panel…</p></body></html>
